@@ -86,11 +86,21 @@ function Nav() {
                     {userData ? (
                      userData.photoUrl ? (
                     // CASE 1 → userData exists + photoUrl exists
-                     <img 
-                    src={userData.photoUrl}
-                    className="w-[50px] h-[50px] rounded-full object-cover border-2 border-white cursor-pointer"
-                    onClick={() => setShow(prev => !prev)}
-                    />
+                     <img
+                      src={
+                      userData.photoUrl
+                      ? userData.photoUrl.replace(
+                      "/upload/",
+                      "/upload/w_100,h_100,c_fill,f_auto,q_auto/"
+                      )
+                      : ""
+                    }
+                    alt="Profile"
+  loading="lazy"
+  decoding="async"
+  className="w-[50px] h-[50px] rounded-full object-cover border-2 border-white cursor-pointer"
+  onClick={() => setShow(prev => !prev)}
+/>
                     ) : (
                     // CASE 2 → userData exists but photoUrl missing → show initial
                    <div 
@@ -142,8 +152,21 @@ function Nav() {
                 <ImCross className='w-[35px] h-[35px] fill-white absolute top-5 right-[4%] '  onClick={() =>setShowHam(prev=>!prev)}  />
 
                 {userData ? (userData.photoUrl ? (
-                <img src={userData.photoUrl} className="w-[50px] h-[50px] rounded-full object-cover border-2 border-white cursor-pointer"
-                onClick={() => setPreviewImg(userData.photoUrl)}/>
+                <img
+  src={
+    userData.photoUrl
+      ? userData.photoUrl.replace(
+          "/upload/",
+          "/upload/w_100,h_100,c_fill,f_auto,q_auto/"
+        )
+      : ""
+  }
+  alt="Profile"
+  loading="lazy"
+  decoding="async"
+  className="w-[50px] h-[50px] rounded-full object-cover border-2 border-white cursor-pointer"
+  onClick={() => setPreviewImg(userData.photoUrl)}
+/>
                 ) : (
                 <div className="flex items-center justify-center w-[50px] h-[50px] rounded-full text-white text-[20px] border-2 border-white bg-black cursor-pointer" onClick={() => {
                 const letter = userData?.name?.[0]?.toUpperCase() || "U";
